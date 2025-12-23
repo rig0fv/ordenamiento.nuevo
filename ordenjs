@@ -1,0 +1,42 @@
+// Crear arreglo vacío
+let numeros = [];
+
+// Solicitar los 3 números al usuario
+for (let i = 0; i < 3; i++) {
+    let valor = parseFloat(prompt("Ingrese el número " + (i + 1) + ":"));
+    numeros.push(valor);
+}
+
+// Implementación del ordenamiento burbuja con do-while
+let intercambiado;
+
+do {
+    intercambiado = false;
+
+    for (let i = 0; i < numeros.length - 1; i++) {
+        if (numeros[i] > numeros[i + 1]) {
+            // Intercambio de valores
+            let temp = numeros[i];
+            numeros[i] = numeros[i + 1];
+            numeros[i + 1] = temp;
+            intercambiado = true;
+        }
+    }
+} while (intercambiado);
+
+// Determinar menor y mayor
+let menor = numeros[0];
+let mayor = numeros[numeros.length - 1];
+
+// Mostrar resultado
+let resultado = document.getElementById("resultado");
+
+if (menor === mayor) {
+    resultado.textContent = "Los tres números ingresados son idénticos: " + menor;
+} else {
+    resultado.innerHTML = `
+        Números ordenados: ${numeros.join(", ")} <br>
+        Menor número: ${menor} <br>
+        Mayor número: ${mayor}
+    `;
+}
